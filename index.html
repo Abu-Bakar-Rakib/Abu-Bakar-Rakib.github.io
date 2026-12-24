@@ -3776,6 +3776,7 @@
                 venueFull: "2nd Int'l Conf. on Quantum Photonics, AI & Networking, Chittagong, Bangladesh",
                 domain: "NLP",
                 tags: ["NLP", "BART", "T5", "Sentence Reconstruction"],
+                url: "https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en",
             },
             {
                 id: 2,
@@ -3787,6 +3788,7 @@
                 venueFull: "2nd Int'l Conf. on Quantum Photonics, AI & Networking, Chittagong, Bangladesh",
                 domain: "NLP",
                 tags: ["ABSA", "BERT", "Banglish", "Interpretability"],
+                url: "https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en",
             },
             {
                 id: 3,
@@ -3799,6 +3801,7 @@
                 domain: "NLP",
                 tags: ["BERT", "RoBERTa", "YouTube NLP", "Geopolitical Analytics"],
                 repo: "https://github.com/Abu-Bakar-Rakib/Russia-Ukraine-sentiment-analysis",
+                url: "https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en",
             },
             {
                 id: 4,
@@ -3865,6 +3868,7 @@
                 venueFull: "3rd Int'l Conf. on Computing, Applications and Systems, Univ. of Dhaka, Bangladesh",
                 domain: "Medical AI",
                 tags: ["Multimodal Fusion", "ECG + Clinical Text", "Cross-Attention"],
+                url: "https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en",
             },
             {
                 id: 10,
@@ -3887,6 +3891,7 @@
                 venueFull: "Int'l Conf. on AI for Smart Cities, Bangladesh",
                 domain: "Medical AI",
                 tags: ["Ensemble Learning", "XGBoost", "SVM", "Healthcare ML"],
+                url: "https://scholar.google.com/citations?user=wB_T6PMAAAAJ&hl=en",
             },
             {
                 id: 12,
@@ -4387,8 +4392,9 @@
                         <p class="pub-auth" style="font-size:0.85rem; color:var(--ink-2); margin-top:0.45rem;">${formatAuthors(p.authors)}</p>
                         <p style="font-size:0.8rem; color:var(--ink-muted); margin-top:0.3rem;">${p.venueFull}</p>
                     </div>
-                    <div style="display:flex; flex-wrap:wrap; gap:0.35rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; padding-top:0.75rem; border-top:1px solid var(--border);">
                         ${p.tags.slice(0, 3).map(t => `<span class="mini-tag">${t}</span>`).join("")}
+                        ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="mini-tag" style="margin-left:auto; color:var(--accent); border-color:var(--accent); text-decoration:none; font-weight:600;">Read Paper ↗</a>` : ""}
                     </div>
                 </article>
             `).join("");
@@ -5021,26 +5027,6 @@
 
             const cvProjects = [
                 {
-                    title: "LlamaLink – Conversational AI Web Application",
-                    tag: "(Live Demo)",
-                    url: "https://github.com/Abu-Bakar-Rakib/LlamaLink-",
-                    date: "Dec 2025",
-                    bullets: [
-                        "Built a multi-turn conversational AI web app powered by LLaMA 3.1 on Groq’s inference engine with real-time response streaming.",
-                        "Implemented session context handling and user interface workflows using Streamlit and LangChain."
-                    ]
-                },
-                {
-                    title: "FocusTrack AI – Desktop Computer Vision Assistant",
-                    tag: "(GitHub)",
-                    url: "https://github.com/Abu-Bakar-Rakib/FocusTrack-AI",
-                    date: "Nov 2026",
-                    bullets: [
-                        "Developed a privacy-preserving desktop computer vision application to monitor posture, track sedentary behavior, and log focus/distraction patterns.",
-                        "Designed local real-time tracking workflows to help users build consistent work and study habits."
-                    ]
-                },
-                {
                     title: "Banglish-RAG-Assistant – Multilingual Document QA System",
                     tag: "(GitHub)",
                     url: "https://github.com/Abu-Bakar-Rakib/Banglish-RAG-Assistant",
@@ -5051,33 +5037,43 @@
                     ]
                 },
                 {
-                    title: "Taka-Vision – Bangladeshi Currency Detection System",
-                    tag: "(GitHub)",
-                    url: "https://github.com/Abu-Bakar-Rakib/Taka-Scanner-Streamlit",
-                    date: "Oct 2026",
-                    bullets: [
-                        "Built a lightweight Bangladeshi banknote detection system using deep learning, MobileNetV3-Large, and OpenCV.",
-                        "Optimized inference for low-latency execution across CPU and edge hardware environments."
-                    ]
-                },
-                {
-                    title: "Lite-Search Engine – Hybrid E-Commerce Search",
+                    title: "Search Engine NLP – Hybrid E-Commerce Search",
                     tag: "(GitHub)",
                     url: "https://github.com/Abu-Bakar-Rakib/Search-Engine-NLP",
                     date: "Oct 2026",
                     bullets: [
-                        "Developed a Python-based hybrid search engine interpreting natural product queries, including Bangla and Banglish terms.",
+                        "Developed a multilingual e-commerce search engine in Python using BM25, dense vectors, RRF, and cross-encoder reranking for English, Bangla, and Banglish queries.",
                         "Engineered for low-cost commodity hardware without requiring heavy GPU clusters or large proprietary models."
                     ]
                 },
                 {
-                    title: "CraveExpress – Full-Stack Food Delivery Platform",
+                    title: "FocusTrack AI – Desktop Computer Vision Assistant",
                     tag: "(GitHub)",
-                    url: "https://github.com/Abu-Bakar-Rakib/CraveExpress",
-                    date: "Apr 2026",
+                    url: "https://github.com/Abu-Bakar-Rakib/FocusTrack-AI",
+                    date: "Nov 2026",
                     bullets: [
-                        "Built a full-stack food ordering platform with restaurant browsing, order management, and real-time delivery tracking workflows.",
-                        "Developed backend APIs and application logic using Django and Django REST Framework."
+                        "Built a privacy-preserving desktop CV app to monitor posture, sedentary behavior, and focus/distraction patterns.",
+                        "Designed local real-time tracking workflows to help users build consistent work and study habits."
+                    ]
+                },
+                {
+                    title: "VoltFix – Digital Local Service Marketplace",
+                    tag: "(GitHub)",
+                    url: "https://github.com/Abu-Bakar-Rakib/VoltFix_Digital_Local_Service_Marketplace",
+                    date: "Dec 2026",
+                    bullets: [
+                        "A full-stack digital local service marketplace connecting homeowners and verified local service providers.",
+                        "Built with a Django 5.2 & Django REST Framework backend and React 18 + TypeScript frontend."
+                    ]
+                },
+                {
+                    title: "BIT 01 – Multimodal AI Voice & Research Assistant",
+                    tag: "(GitHub)",
+                    url: "https://github.com/Abu-Bakar-Rakib/BIT_01",
+                    date: "Nov 2026",
+                    bullets: [
+                        "Developed BIT 01, a voice AI desktop companion with cyber-pet HUD and Bangla-English speech.",
+                        "Built with Python, FastAPI, WebSockets, LiteLLM, Edge TTS, SymPy, and HTML5 Canvas."
                     ]
                 }
             ];
@@ -5100,8 +5096,23 @@
                 },
                 {
                     title: "XSG-Ensemble: A Weighted Voting Ensemble Machine Learning Model for Enhanced Chronic Kidney Disease Prediction",
-                    venue: "IEEE Xplore / E3S • AI-Scities 2025",
+                    venue: "IEEE Xplore (E3S) • AI-Scities 2025",
                     readMore: true
+                },
+                {
+                    title: "Explainable Multimodal Fusion of ECG Signals and Clinical Narratives for Automated Heart Disease Classification",
+                    venue: "IEEE Xplore • COMPAS 2026",
+                    readMore: true
+                },
+                {
+                    title: "An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset",
+                    venue: "IEEE Xplore • STI 2026",
+                    readMore: false
+                },
+                {
+                    title: "GAD-Net: An Interpretable Deep Learning Framework for Automated Diabetic Retinopathy Screening in Smart Healthcare",
+                    venue: "IEEE Xplore • RAAICON 2026",
+                    readMore: false
                 },
                 {
                     title: "OBAIS-Mamba: Kernel-Invariant Anatomical State Learning for Dose-Robust Low-Dose CT Reconstruction",
@@ -5109,8 +5120,8 @@
                     readMore: false
                 },
                 {
-                    title: "An Interpretable Dual-Lead CNN-Transformer Hybrid Framework for ECG Arrhythmia Classification with Gradient-Based Explainability",
-                    venue: "IEEE Xplore • SPICSCON 2026",
+                    title: "Attention-Enhanced EfficientNet-B3 for Automated Tuberculosis Screening Using Chest Radiographs",
+                    venue: "IEEE Xplore • BECITHCON 2026",
                     readMore: false
                 },
                 {
@@ -5119,8 +5130,13 @@
                     readMore: false
                 },
                 {
-                    title: "An Explainable Two-Stage Deep Learning Framework for Bone Region Classification and Fracture Detection with Localization on the FracAtlas Dataset",
-                    venue: "IEEE Xplore • STI 2026",
+                    title: "ViT-Dominant Gated Efficient Hybrid Network for Jute Leaf Disease Classification",
+                    venue: "IEEE Xplore • ICONEECT 2026",
+                    readMore: false
+                },
+                {
+                    title: "SeismoShield: A Solar-Powered Multi-Node IoT Architecture for Real-Time Earthquake Monitoring and Alerting",
+                    venue: "IEEE Xplore • ICCIT 2026",
                     readMore: false
                 }
             ];
@@ -5131,7 +5147,7 @@
                 ["NLP & LLM Tools:", "LangChain, Ollama, RAG, LLM Fine-Tuning, Embeddings, LoRA, QLoRA, Unsloth, Groq API"],
                 ["Data & Vision:", "NumPy, Pandas, Matplotlib, Seaborn, OpenCV, MediaPipe, YOLO, CNNs, EDA, Power BI"],
                 ["Web & Deployment:", "AWS, Streamlit, Gradio, XAMPP, Django, React, Node.js, Vite, FastAPI, Flask, CI/CD"],
-                ["Tools & Platforms:", "GitHub, Kaggle, Google Colab, Antigravity, MySQL, PostgreSQL, Redis, Overleaf, Docker"],
+                ["Tools & Platforms:", "GitHub, Kaggle, Google Colab, Antigravity, MySQL, PostgreSQL, Redis, Overleaf, Zotero, Docker"],
                 ["Soft Skills:", "Problem-solving, Adaptability, Team Collaboration, Communication, Ethical AI Awareness"]
             ];
 
@@ -5199,7 +5215,7 @@
 
                         <div class="cv-sec">Summary</div>
                         <p class="cv-summary-text">
-                            Computer Science and Engineering undergraduate at IUBAT with hands-on experience in machine learning, deep learning, NLP, computer vision, and RAG/LLM application development. Built and deployed AI and full-stack applications using Python, PyTorch, TensorFlow, LangChain, and Django, and authored peer-reviewed research papers across IEEE and ACM venues. Seeking AI/ML engineering, research, or graduate opportunities.
+                            CSE graduate from IUBAT specializing in machine learning, NLP, computer vision, and RAG/LLM systems. Build and deploy AI and full-stack applications with Python, PyTorch, TensorFlow, LangChain, and Django, and have authored 15 peer-reviewed papers in IEEE and ACM venues. Seeking AI/ML engineering, research, or graduate opportunities.
                         </p>
 
                         <div class="cv-sec">Education</div>
@@ -5227,7 +5243,7 @@
                         <div class="cv-sec">Work Experience</div>
                         <div class="cv-entry">
                             <div class="cv-entry-head">
-                                <span class="cv-entry-title">Junior AI/ML Intern</span>
+                                <span class="cv-entry-title">Junior AI/ML Engineer Intern</span>
                                 <span class="cv-entry-date">September 2026 – Present</span>
                             </div>
                             <div class="cv-entry-sub">ZaviSoft (Steadfast), Dhaka, Bangladesh</div>
@@ -5238,12 +5254,12 @@
                         </div>
                         <div class="cv-entry">
                             <div class="cv-entry-head">
-                                <span class="cv-entry-title">Machine Learning Engineer Intern (Remote)</span>
-                                <span class="cv-entry-date">April 2025 – May 2025</span>
+                                <span class="cv-entry-title">Machine Learning Intern (Remote)</span>
+                                <span class="cv-entry-date">April 2025 – June 2025</span>
                             </div>
                             <div class="cv-entry-sub">TechnoHacks EduTech Official, India</div>
                             <ul class="cv-ul">
-                                <li>Applied supervised learning algorithms and data preprocessing pipelines on real-world datasets to build and evaluate predictive machine learning models.</li>
+                                <li>Applied supervised learning and data preprocessing to build predictive ML models on real-world datasets.</li>
                                 <li>Collaborated with a remote engineering team to develop end-to-end ML workflows and improve model efficiency.</li>
                             </ul>
                         </div>
@@ -5254,12 +5270,11 @@
                         </div>
 
                         <div class="cv-sec">Projects</div>
-                        ${cvProjects.slice(0, 4).map(renderProjectItem).join("")}
+                        ${cvProjects.map(renderProjectItem).join("")}
                     </div>
 
                     <div class="cv-page cv-page-break" id="cvPage2">
                         <span class="cv-page-label">Page 2 / 2</span>
-                        ${cvProjects.slice(4).map(renderProjectItem).join("")}
 
                         <div class="cv-sec">Publications</div>
                         ${cvPubs.map(renderPubItem).join("")}
