@@ -2980,6 +2980,7 @@
         </a>
         <nav class="nav-links" aria-label="Primary Navigation">
             <a href="#observatory" class="active">3D Core</a>
+            <a href="#experience">Experience</a>
             <a href="#cli-terminal">CLI</a>
             <a href="#education">Education</a>
             <a href="#skills3d">Skill</a>
@@ -3004,6 +3005,7 @@
             </div>
             <nav class="mob-nav-links" aria-label="Mobile Navigation">
                 <a href="#observatory" onclick="closeMobNav()">3D Core</a>
+                <a href="#experience" onclick="closeMobNav()">Experience</a>
                 <a href="#cli-terminal" onclick="closeMobNav()">CLI</a>
                 <a href="#education" onclick="closeMobNav()">Education</a>
                 <a href="#skills3d" onclick="closeMobNav()">Skill Cube</a>
@@ -3119,6 +3121,58 @@
                     </div>
                 </div>
             </div>
+            <div id="projGridView" class="proj-grid" style="display:none;"></div>
+        </section>
+
+        <!-- 2. WORK EXPERIENCE -->
+        <section id="experience" class="band">
+            <div class="sec-head">
+                <div>
+                    <div class="kicker">Industry &amp; Engineering</div>
+                    <h2 class="sec-title">Work Experience</h2>
+                </div>
+            </div>
+            <div class="pub-grid">
+                <article class="tilt-card">
+                    <div>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.6rem;">
+                            <span class="mini-tag" style="color:var(--accent); border-color:var(--accent);">September 2026 – Present</span>
+                            <span class="mini-tag" style="margin-left:auto; color:#34d399; border-color:rgba(52,211,153,0.35); background:rgba(52,211,153,0.08);">Current</span>
+                        </div>
+                        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.14rem; line-height:1.3;">Junior AI/ML Engineer Intern</h3>
+                        <p style="font-size:0.88rem; color:var(--accent); margin-top:0.25rem; font-weight:600;">ZaviSoft (Steadfast) · Dhaka, Bangladesh</p>
+                        <ul style="margin:0.65rem 0 0 1.15rem; font-size:0.86rem; color:var(--ink-2); line-height:1.55;">
+                            <li style="margin-bottom:0.35rem;">Developed and deployed end-to-end AI/ML services and RESTful APIs (Python, FastAPI) into production software systems, automating core business and data workflows.</li>
+                            <li>Engineered LLM and RAG pipelines covering document chunking, vector embeddings, semantic retrieval, and prompt engineering to improve response accuracy and reduce inference latency.</li>
+                        </ul>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.35rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+                        <span class="mini-tag">Python</span>
+                        <span class="mini-tag">FastAPI</span>
+                        <span class="mini-tag">LLM &amp; RAG</span>
+                        <span class="mini-tag">Vector Search</span>
+                    </div>
+                </article>
+                <article class="tilt-card">
+                    <div>
+                        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.6rem;">
+                            <span class="mini-tag" style="color:var(--accent);">April 2025 – June 2025</span>
+                            <span class="mini-tag" style="margin-left:auto;">Remote</span>
+                        </div>
+                        <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.14rem; line-height:1.3;">Machine Learning Intern</h3>
+                        <p style="font-size:0.88rem; color:var(--accent); margin-top:0.25rem; font-weight:600;">TechnoHacks EduTech Official · India</p>
+                        <ul style="margin:0.65rem 0 0 1.15rem; font-size:0.86rem; color:var(--ink-2); line-height:1.55;">
+                            <li style="margin-bottom:0.35rem;">Applied supervised learning and data preprocessing to build predictive ML models on real-world datasets.</li>
+                            <li>Collaborated with a remote engineering team to develop end-to-end ML workflows and improve model efficiency.</li>
+                        </ul>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.35rem; padding-top:0.75rem; border-top:1px solid var(--border);">
+                        <span class="mini-tag">Supervised ML</span>
+                        <span class="mini-tag">Scikit-learn</span>
+                        <span class="mini-tag">Data Pipelines</span>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- INTERACTIVE CLI TERMINAL (AFTER HERO, BEFORE SKILL CUBE) -->
@@ -3158,6 +3212,7 @@
                     </div>
                 </div>
             </div>
+            <div id="projGridView" class="proj-grid" style="display:none;"></div>
         </section>
 
         <!-- 3. EDUCATION (3D SPATIAL ACADEMIC CONSTELLATION) -->
@@ -3328,6 +3383,7 @@
             <div class="pill-group" id="pubFilterGroup" style="margin-bottom:1.15rem;" role="tablist"
                 aria-label="Filter publications by domain">
                 <button type="button" class="pill-btn active" onclick="setPubFilter('all', this)">All (15)</button>
+                <button type="button" class="pill-btn" onclick="setPubFilter('live', this)">Live Online (5)</button>
                 <button type="button" class="pill-btn" onclick="setPubFilter('NLP', this)">NLP</button>
                 <button type="button" class="pill-btn" onclick="setPubFilter('Medical AI', this)">Medical AI</button>
                 <button type="button" class="pill-btn" onclick="setPubFilter('Computer Vision', this)">Computer
@@ -3359,8 +3415,11 @@
                     <button class="pill-btn" onclick="setProjFilter('web', this)">Web &amp; Full-Stack</button>
                     <button class="pill-btn" onclick="setProjFilter('ml', this)">Predictive ML</button>
                 </div>
-                <input id="projSearch" class="search-input" type="text" placeholder="Filter repo or framework..."
-                    oninput="renderProjects()">
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <button type="button" class="pill-btn" id="projViewBtn" onclick="toggleProjView()">Grid View</button>
+                    <input id="projSearch" class="search-input" type="text" placeholder="Filter repo or framework..."
+                        oninput="renderProjects()">
+                </div>
             </div>
 
             <div class="coverflow-stage" id="projCarouselStage">
@@ -3381,6 +3440,7 @@
                         title="Next Project">→</button>
                 </div>
             </div>
+            <div id="projGridView" class="proj-grid" style="display:none;"></div>
         </section>
 
         <!-- 5B. EXTRACURRICULAR & LEADERSHIP ACTIVITIES -->
@@ -4362,11 +4422,29 @@
             if (btn) btn.classList.add("active");
             renderPubs();
         }
+        function copyPubBibtex(id) {
+            const p = PUBLICATIONS.find(x => x.id === id);
+            if (!p) return;
+            const key = "rakib" + p.year + p.venueShort.replace(/[^a-z0-9]/gi, "").toLowerCase() + p.id;
+            const bib = `@inproceedings{${key},\n  author    = {${p.authors.join(" and ")}},\n  title     = {${p.title}},\n  booktitle = {${p.venueFull}},\n  year      = {${p.year}},\n  publisher = {${p.publisher}}\n}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(bib).then(() => showToast("BibTeX copied!"));
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = bib;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                ta.remove();
+                showToast("BibTeX copied!");
+            }
+        }
         function renderPubs() {
             const q = (document.getElementById("pubSearch")?.value || "").trim().toLowerCase();
             const grid = document.getElementById("pubGrid");
             const filtered = PUBLICATIONS.filter(p => {
-                if (pubFilter !== "all" && p.domain !== pubFilter) return false;
+                if (pubFilter === "live" && !p.url) return false;
+                if (pubFilter !== "all" && pubFilter !== "live" && p.domain !== pubFilter) return false;
                 if (!q) return true;
                 return [p.title, p.venueShort, p.venueFull, p.domain, ...p.authors, ...p.tags]
                     .join(" ").toLowerCase().includes(q);
@@ -4399,7 +4477,10 @@
                     </div>
                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; padding-top:0.75rem; border-top:1px solid var(--border);">
                         ${p.tags.slice(0, 3).map(t => `<span class="mini-tag">${t}</span>`).join("")}
-                        ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="mini-tag" style="margin-left:auto; color:var(--accent); border-color:var(--accent); text-decoration:none; font-weight:600;">Read Paper ↗</a>` : ""}
+                        <span style="margin-left:auto; display:inline-flex; gap:0.35rem; align-items:center;">
+                            <button type="button" class="mini-tag" onclick="copyPubBibtex(${p.id})" style="cursor:pointer; background:transparent;" title="Copy BibTeX citation">Cite</button>
+                            ${p.url ? `<a href="${p.url}" target="_blank" rel="noopener" class="mini-tag" style="color:var(--accent); border-color:var(--accent); text-decoration:none; font-weight:600;">Read Paper ↗</a>` : ""}
+                        </span>
                     </div>
                 </article>
             `).join("");
@@ -4422,6 +4503,18 @@
             renderProjects();
         }
 
+        let projViewMode = "carousel";
+        function toggleProjView() {
+            projViewMode = projViewMode === "carousel" ? "grid" : "carousel";
+            const btn = document.getElementById("projViewBtn");
+            const stage = document.getElementById("projCarouselStage");
+            const grid = document.getElementById("projGridView");
+            if (btn) btn.textContent = projViewMode === "grid" ? "3D Carousel" : "Grid View";
+            if (stage) stage.style.display = projViewMode === "carousel" ? "" : "none";
+            if (grid) grid.style.display = projViewMode === "grid" ? "grid" : "none";
+            renderProjects();
+        }
+
         function renderProjects() {
             if (!projectsCarousel) return;
             const q = (document.getElementById("projSearch")?.value || "").trim().toLowerCase();
@@ -4430,6 +4523,36 @@
                 if (!q) return true;
                 return [p.title, p.desc, ...p.tags].join(" ").toLowerCase().includes(q);
             });
+
+            if (projViewMode === "grid") {
+                const grid = document.getElementById("projGridView");
+                if (grid) {
+                    if (!filtered.length) {
+                        grid.innerHTML = '<div class="glass-panel" style="grid-column:1 / -1; padding:2rem; text-align:center;">No repositories matched your filter.</div>';
+                    } else {
+                        grid.innerHTML = filtered.map(p => `
+                            <article class="tilt-card" style="cursor:pointer;" onclick="if(!event.target.closest('a')) openProjModal('${p.title.replace(/'/g, "\\'")}')">
+                                <div>
+                                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-bottom:0.45rem;">
+                                        <span class="kicker" style="margin:0;">${p.cats.join(" · ")}</span>
+                                        <div style="display:flex; flex-wrap:wrap; gap:0.25rem;">
+                                            ${p.tags.slice(0, 2).map(t => `<span class="mini-tag">${t}</span>`).join("")}
+                                        </div>
+                                    </div>
+                                    <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.06rem; margin:0.3rem 0 0.4rem;">${p.title}</h3>
+                                    <p style="font-size:0.84rem; color:var(--ink-2);">${p.desc}</p>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.65rem; border-top:1px solid var(--border);">
+                                    <span class="mini-tag">Details</span>
+                                    <a class="pill-btn cta" href="${p.url}" target="_blank" rel="noopener">GitHub ↗</a>
+                                </div>
+                            </article>
+                        `).join("");
+                        attachTilt(grid);
+                    }
+                }
+                return;
+            }
 
             projectsCarousel.setItems(filtered, p => `
                 <div class="cf-card">
@@ -5906,6 +6029,7 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
 
             var seenSections = { observatory: true };
             var sectionMsgs = {
+                "experience": "Junior AI/ML Engineer Intern at ZaviSoft 🚀",
                 "cli-terminal": "Try typing 'help' or 'whoami' 💻",
                 "education": "B.Sc. in CSE at IUBAT 🎓",
                 "skills3d": "Drag the 3D Skill Cube! 🧊",
@@ -6140,6 +6264,7 @@ Codeforces:     https://codeforces.com/profile/AB_rakib`,
             function buildIndex() {
                 var items = [
                     { title: "3D Neural Core", sub: "Jump to hero & interactive 3D neural network", tag: "Section", run: function () { location.hash = "#observatory"; } },
+                    { title: "Work Experience", sub: "ZaviSoft (Steadfast) & TechnoHacks EduTech", tag: "Section", run: function () { location.hash = "#experience"; } },
                     { title: "Interactive CLI Terminal", sub: "Run commands like whoami, papers, education", tag: "Section", run: function () { location.hash = "#cli-terminal"; } },
                     { title: "Education", sub: "B.Sc. in CSE (IUBAT), HSC, SSC", tag: "Section", run: function () { location.hash = "#education"; } },
                     { title: "3D Skill Cube", sub: "Explore ML, DL, NLP, Vision, and Cloud skills", tag: "Section", run: function () { location.hash = "#skills3d"; } },
